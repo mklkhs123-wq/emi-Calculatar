@@ -1,0 +1,297 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Finance Calculators</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+    }
+    header {
+        background: #007bff;
+        color: #fff;
+        padding: 15px;
+        text-align: center;
+        font-size: 1.5em;
+    }
+    nav {
+        background: #343a40;
+        color: white;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    nav button {
+        flex: 1;
+        padding: 12px;
+        border: none;
+        background: #343a40;
+        color: white;
+        cursor: pointer;
+    }
+    nav button:hover, nav button.active {
+        background: #007bff;
+    }
+    main {
+        padding: 15px;
+    }
+    section {
+        display: none;
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    table, th, td {
+        border: 1px solid #ddd;
+    }
+    th, td {
+        padding: 8px;
+        text-align: left;
+    }
+    input, select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    button.calc-btn {
+        background: #007bff;
+        color: white;
+        padding: 10px;
+        border: none;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    button.calc-btn:hover {
+        background: #0056b3;
+    }
+</style>
+</head>
+<body>
+
+<header>Smart Finance Calculators</header>
+
+<nav>
+    <button class="tab-btn active" data-target="emi">EMI Calculator</button>
+    <button class="tab-btn" data-target="fd">FD Calculator</button>
+    <button class="tab-btn" data-target="rd">RD Calculator</button>
+    <button class="tab-btn" data-target="sip">SIP Calculator</button>
+    <button class="tab-btn" data-target="gst">GST Calculator</button>
+    <button class="tab-btn" data-target="currency">Currency Converter</button>
+</nav>
+
+<main>
+    <!-- EMI Calculator -->
+    <section id="emi" style="display:block;">
+        <h2>EMI Calculator</h2>
+        <label>Loan Amount (₹)</label>
+        <input type="number" id="loanAmount">
+        <label>Interest Rate (%)</label>
+        <input type="number" id="interestRate">
+        <label>Loan Tenure (Months)</label>
+        <input type="number" id="loanTenure">
+        <button class="calc-btn" onclick="calculateEMI()">Calculate EMI</button>
+        <table>
+            <tr><th>Monthly EMI</th><td id="emiResult">-</td></tr>
+            <tr><th>Total Interest</th><td id="totalInterest">-</td></tr>
+            <tr><th>Total Payment</th><td id="totalPayment">-</td></tr>
+        </table>
+    </section>
+
+    <!-- FD Calculator -->
+    <section id="fd">
+        <h2>FD Calculator</h2>
+        <label>Principal Amount (₹)</label>
+        <input type="number" id="fdPrincipal">
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" id="fdRate">
+        <label>Time Period (Years)</label>
+        <input type="number" id="fdYears">
+        <button class="calc-btn" onclick="calculateFD()">Calculate FD</button>
+        <table>
+            <tr><th>Maturity Amount</th><td id="fdMaturity">-</td></tr>
+            <tr><th>Total Interest</th><td id="fdInterest">-</td></tr>
+        </table>
+    </section>
+
+    <!-- RD Calculator -->
+    <section id="rd">
+        <h2>RD Calculator</h2>
+        <label>Monthly Deposit (₹)</label>
+        <input type="number" id="rdMonthly">
+        <label>Annual Interest Rate (%)</label>
+        <input type="number" id="rdRate">
+        <label>Time Period (Months)</label>
+        <input type="number" id="rdMonths">
+        <button class="calc-btn" onclick="calculateRD()">Calculate RD</button>
+        <table>
+            <tr><th>Maturity Amount</th><td id="rdMaturity">-</td></tr>
+            <tr><th>Total Interest</th><td id="rdInterest">-</td></tr>
+        </table>
+    </section>
+
+    <!-- SIP Calculator -->
+    <section id="sip">
+        <h2>SIP Calculator</h2>
+        <label>Monthly Investment (₹)</label>
+        <input type="number" id="sipAmount">
+        <label>Expected Annual Return (%)</label>
+        <input type="number" id="sipRate">
+        <label>Time Period (Years)</label>
+        <input type="number" id="sipYears">
+        <button class="calc-btn" onclick="calculateSIP()">Calculate SIP</button>
+        <table>
+            <tr><th>Total Investment</th><td id="sipInvestment">-</td></tr>
+            <tr><th>Estimated Returns</th><td id="sipReturns">-</td></tr>
+            <tr><th>Total Value</th><td id="sipTotal">-</td></tr>
+        </table>
+    </section>
+
+    <!-- GST Calculator -->
+    <section id="gst">
+        <h2>GST Calculator</h2>
+        <label>Amount (₹)</label>
+        <input type="number" id="gstAmount">
+        <label>GST Rate (%)</label>
+        <input type="number" id="gstRate">
+        <button class="calc-btn" onclick="calculateGST()">Calculate GST</button>
+        <table>
+            <tr><th>GST Amount</th><td id="gstValue">-</td></tr>
+            <tr><th>Total Amount</th><td id="gstTotal">-</td></tr>
+        </table>
+    </section>
+
+    <!-- Currency Converter -->
+    <section id="currency">
+        <h2>Currency Converter</h2>
+        <label>Amount</label>
+        <input type="number" id="currencyAmount">
+        <label>From Currency</label>
+        <select id="fromCurrency"></select>
+        <label>To Currency</label>
+        <select id="toCurrency"></select>
+        <button class="calc-btn" onclick="convertCurrency()">Convert</button>
+        <table>
+            <tr><th>Converted Amount</th><td id="convertedAmount">-</td></tr>
+        </table>
+    </section>
+</main>
+
+<script>
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            document.querySelectorAll("main section").forEach(sec => sec.style.display = "none");
+            document.getElementById(this.dataset.target).style.display = "block";
+        });
+    });
+
+    function calculateEMI() {
+        let p = parseFloat(document.getElementById("loanAmount").value);
+        let r = parseFloat(document.getElementById("interestRate").value) / 12 / 100;
+        let n = parseFloat(document.getElementById("loanTenure").value);
+        if (isNaN(p) || isNaN(r) || isNaN(n) || p<=0 || n<=0) return;
+        let emi = (p * r * Math.pow(1+r, n)) / (Math.pow(1+r, n) - 1);
+        let totalPayment = emi * n;
+        let totalInterest = totalPayment - p;
+        document.getElementById("emiResult").textContent = emi.toFixed(2);
+        document.getElementById("totalInterest").textContent = totalInterest.toFixed(2);
+        document.getElementById("totalPayment").textContent = totalPayment.toFixed(2);
+    }
+
+    function calculateFD() {
+        let p = parseFloat(document.getElementById("fdPrincipal").value);
+        let r = parseFloat(document.getElementById("fdRate").value) / 100;
+        let t = parseFloat(document.getElementById("fdYears").value);
+        if (isNaN(p) || isNaN(r) || isNaN(t) || p<=0 || t<=0) return;
+        let maturity = p * Math.pow((1 + r/4), 4*t);
+        let interest = maturity - p;
+        document.getElementById("fdMaturity").textContent = maturity.toFixed(2);
+        document.getElementById("fdInterest").textContent = interest.toFixed(2);
+    }
+
+    function calculateRD() {
+        let monthly = parseFloat(document.getElementById("rdMonthly").value);
+        let r = parseFloat(document.getElementById("rdRate").value) / 100;
+        let n = parseFloat(document.getElementById("rdMonths").value);
+        if (isNaN(monthly) || isNaN(r) || isNaN(n) || monthly<=0 || n<=0) return;
+        let maturity = monthly * n + (monthly * n * (n+1) / (2*12)) * r;
+        let interest = maturity - (monthly * n);
+        document.getElementById("rdMaturity").textContent = maturity.toFixed(2);
+        document.getElementById("rdInterest").textContent = interest.toFixed(2);
+    }
+
+    function calculateSIP() {
+        let monthly = parseFloat(document.getElementById("sipAmount").value);
+        let r = parseFloat(document.getElementById("sipRate").value) / 12 / 100;
+        let n = parseFloat(document.getElementById("sipYears").value) * 12;
+        if (isNaN(monthly) || isNaN(r) || isNaN(n) || monthly<=0 || n<=0) return;
+        let totalValue = monthly * ((Math.pow(1+r, n) - 1) / r) * (1 + r);
+        let totalInvestment = monthly * n;
+        let returns = totalValue - totalInvestment;
+        document.getElementById("sipInvestment").textContent = totalInvestment.toFixed(2);
+        document.getElementById("sipReturns").textContent = returns.toFixed(2);
+        document.getElementById("sipTotal").textContent = totalValue.toFixed(2);
+    }
+
+    function calculateGST() {
+        let amount = parseFloat(document.getElementById("gstAmount").value);
+        let rate = parseFloat(document.getElementById("gstRate").value) / 100;
+        if (isNaN(amount) || isNaN(rate) || amount<=0) return;
+        let gstValue = amount * rate;
+        let total = amount + gstValue;
+        document.getElementById("gstValue").textContent = gstValue.toFixed(2);
+        document.getElementById("gstTotal").textContent = total.toFixed(2);
+    }
+
+    async function loadCurrencies() {
+        try {
+            let res = await fetch("https://api.exchangerate-api.com/v4/latest/INR");
+            let data = await res.json();
+            let currencies = Object.keys(data.rates);
+            let from = document.getElementById("fromCurrency");
+            let to = document.getElementById("toCurrency");
+            currencies.forEach(cur => {
+                from.innerHTML += `<option value="${cur}">${cur}</option>`;
+                to.innerHTML += `<option value="${cur}">${cur}</option>`;
+            });
+            from.value = "INR";
+            to.value = "USD";
+        } catch {
+            alert("Currency list load failed.");
+        }
+    }
+
+    async function convertCurrency() {
+        let amt = parseFloat(document.getElementById("currencyAmount").value);
+        let from = document.getElementById("fromCurrency").value;
+        let to = document.getElementById("toCurrency").value;
+        if (isNaN(amt) || amt<=0) return;
+        try {
+            let res = await fetch(`https://api.exchangerate-api.com/v4/latest/${from}`);
+            let data = await res.json();
+            let converted = amt * data.rates[to];
+            document.getElementById("convertedAmount").textContent = converted.toFixed(2);
+        } catch {
+            alert("Conversion failed.");
+        }
+    }
+
+    loadCurrencies();
+</script>
+</body>
+</html>
